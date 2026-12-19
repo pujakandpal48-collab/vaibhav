@@ -1,0 +1,6 @@
+{
+  "name": "EduGenius AI",
+  "description": "Your Smart Learning Partner — multilingual AI-powered education platform for Class 1 to Class 12 with voice-enabled AI Study Tutor, notes, quizzes, planner, flashcards, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile, class, subjects, languages, goals, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoUrl": { "type": "string" },
+        "dob": { "type": "string" },
+        "country": { "type": "string" },
+        "state": { "type": "string" },
+        "city": { "type": "string" },
+        "studentClass": { "type": "integer" },
+        "stream": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "board": { "type": "string", "enum": ["CBSE", "ICSE", "State Board", "Other"] },
+        "academicSession": { "type": "string" },
+        "subjects": { "type": "array" },
+        "appLanguage": { "type": "string" },
+        "tutorLanguage": { "type": "string" },
+        "conversationStyle": { "type": "string" },
+        "learningGoals": { "type": "array" },
+        "dailyStudyGoalMinutes": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "onboardingStep": { "type": "integer" },
+        "darkMode": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "studyStreak": { "type": "integer" },
+        "totalStudyMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "studentClass", "board", "appLanguage", "tutorLanguage", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Single AI Study Tutor chat message stored per student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "subject": { "type": "string" },
+        "viaVoice": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "text", "languageCode", "viaVoice", "createdAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily/weekly planner task, homework, or exam prep item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "subject": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "dueTime": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "taskType": { "type": "string", "enum": ["Study", "Homework", "Exam Prep", "Revision"] },
+        "completed": { "type": "boolean" },
+        "durationMinutes": { "type": "integer" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "subject", "dueDate", "priority", "taskType", "completed", "durationMinutes", "reminderEnabled", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Student flashcard for revision (Q&A, definition, or formula).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "studentClass": { "type": "integer" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "cardType": { "type": "string", "enum": ["Q&A", "Definition", "Formula"] },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "subject", "studentClass", "question", "answer", "cardType", "mastered", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Completed practice quiz result.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "studentClass": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "quizTitle", "subject", "chapter", "studentClass", "difficulty", "score", "totalQuestions", "durationSeconds", "createdAt"]
+    },
+    "NoteBookmark": {
+      "title": "NoteBookmark",
+      "description": "Student bookmark and last viewed metadata for an official note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "noteId": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "lastViewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "noteId", "bookmarked", "lastViewedAt", "createdAt", "updatedAt"]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Daily study session duration log per subject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "subject": { "type": "string" },
+        "minutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "subject", "minutes", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Admin-published educational study note or material.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "topic": { "type": "string" },
+        "studentClass": { "type": "integer" },
+        "board": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["Notes", "Revision", "Important Questions", "PDF Material"] },
+        "content": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "title", "subject", "chapter", "studentClass", "board", "noteType", "content", "verified", "createdAt", "updatedAt"]
+    },
+    "QuizBank": {
+      "title": "QuizBank",
+      "description": "Admin-managed quiz with MCQ questions.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "studentClass": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "timerMinutes": { "type": "integer" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "title", "subject", "chapter", "studentClass", "difficulty", "timerMinutes", "questions", "createdAt", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Student-submitted report for inappropriate or inaccurate content.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["AI Tutor", "Note", "Quiz", "Other"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Reviewed", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents"
+    },
+    "/users/{userId}/tutorMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Private AI Study Tutor chat history"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Private study planner and homework tasks"
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Private flashcards and revision deck"
+    },
+    "/users/{userId}/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Private practice quiz history"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/NoteBookmark" },
+      "description": "Bookmarked and recently viewed note references"
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "Daily study time logs for analytics"
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Admin-published educational notes library"
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizBank" },
+      "description": "Admin-published quiz bank"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Student safety and content moderation reports"
+    }
+  }
+}
